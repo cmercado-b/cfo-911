@@ -1,6 +1,6 @@
 /* CFO-911 design system: our own direction, built on the Webtec design playbook.
    Colour follows the client: "dark blues and blacks, like the logo" (logo blue #025C91).
-   Type: Inter Tight display + Inter body + IBM Plex Mono labels (a new pairing, per playbook 1.7). */
+   Type: Source Serif 4 headings + Source Sans 3 copy and small text (client's pick; echoes the logo's serif). */
 
 :root {
   --fg: #0a0f1a;
@@ -15,13 +15,13 @@
   --blue-soft: rgba(2, 92, 145, 0.07);
   --night: #0b1220;
 
-  --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --serif-i: 'Newsreader', Georgia, serif;
+  --display: 'Source Serif 4', Georgia, serif;
+  --sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Source Sans 3', system-ui, sans-serif;
+  --serif-i: 'Source Serif 4', Georgia, serif;
 
-  --wrap: 1240px;
-  --gutter: 40px;
+  --wrap: 1520px;
+  --gutter: clamp(20px, 4.5vw, 80px);
   --pad: 120px;
   --r-panel: 40px;
   --r-card: 32px;
@@ -29,45 +29,45 @@
   --shadow: 0 40px 80px -30px rgba(10, 15, 26, 0.24);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (max-width: 1024px) { :root { --gutter: 32px; --pad: 96px; --r-panel: 32px; } }
-@media (max-width: 767px) { :root { --gutter: 20px; --pad: 72px; --r-panel: 26px; --r-card: 24px; } }
+@media (max-width: 1024px) { :root { --pad: 96px; --r-panel: 32px; } }
+@media (max-width: 767px) { :root { --pad: 72px; --r-panel: 26px; --r-card: 24px; } }
 
 /* Dark panels redefine the tokens (playbook 1.2). */
 .dark { --fg: #f4f5f7; --mute: #9aa3b2; --panel: #141c2c; --line: rgba(255, 255, 255, 0.1); --blue-soft: rgba(93, 184, 240, 0.1); background: var(--night); color: var(--fg); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; border-radius: 6px; }
 p { margin: 0; }
 
-h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--fg); margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(44px, 6.2vw, 84px); line-height: 0.98; letter-spacing: -0.035em; }
-h2 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1; letter-spacing: -0.03em; }
-h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; font-optical-sizing: auto; color: var(--fg); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.4vw, 104px); line-height: 1; letter-spacing: -0.025em; }
+h2 { font-size: clamp(36px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -0.022em; }
+h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
 p, li { text-wrap: pretty; }
-.lead { font-size: 19px; line-height: 1.55; color: var(--mute); }
+.lead { font-size: 20px; line-height: 1.55; color: var(--mute); }
 @media (max-width: 767px) { .lead { font-size: 17px; } }
 
 /* Headline emphasis: one per headline (playbook 1.3). */
 .gt { background: linear-gradient(100deg, var(--blue), var(--blue-2) 55%, var(--blue-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .dark .gt { background: linear-gradient(100deg, #5db8f0, #a9dcff); -webkit-background-clip: text; background-clip: text; }
-.it { font-family: var(--serif-i); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+.it { font-family: var(--serif-i); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
 .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .section { padding: var(--pad) 0; }
 
 /* Eyebrow pill with a glowing dot (playbook 1.6). */
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: var(--blue-soft); border: 1px solid rgba(2, 92, 145, 0.18); color: var(--blue); }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: var(--blue-soft); border: 1px solid rgba(2, 92, 145, 0.18); color: var(--blue); }
 .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-2); box-shadow: 0 0 10px var(--blue-2); }
 .dark .eyebrow { color: #8fd0ff; border-color: rgba(93, 184, 240, 0.28); }
-.mono { font: 500 12.5px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.mono { font: 600 13px/1.3 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--mute); }
 
 /* Buttons. */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 24px; border-radius: 999px; border: 0; font: 600 16px/1.2 var(--sans); white-space: nowrap; cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 14px 26px; border-radius: 999px; border: 0; font: 600 17px/1.2 var(--sans); white-space: nowrap; cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.arrow::after { content: '\2192'; transition: transform 0.2s; }
 .btn.arrow:hover::after { transform: translateX(3px); }
