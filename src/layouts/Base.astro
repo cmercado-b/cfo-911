@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { u, company } from '../data/site';
+
+interface Props { title: string; description: string; cta?: boolean }
+const { title, description, cta = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('wow-js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+      {cta && <ContactCta />}
+    </main>
+    <Footer />
+
+    <div class="mbar" aria-label="Quick contact">
+      <a href={company.phoneHref}>Call us</a>
+      <a href={u('/contact-us/')} class="hl">Contact Us</a>
+    </div>
+
+    <style>
+      .mbar { display: none; }
+      @media (max-width: 767px) {
+        .mbar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; border-radius: 999px; overflow: hidden; box-shadow: 0 20px 40px -12px rgba(14, 29, 54, 0.5); }
+        .mbar a { display: grid; place-items: center; min-height: 56px; font-weight: 600; font-size: 16px; background: #fff; color: var(--ink); }
+        .mbar a.hl { background: var(--bronze); color: #fff; }
+        .mbar a:hover { text-decoration: none; }
+      }
+    </style>
+
+    <script>
+      // WOW motion (playbook Part 4): reveals, headline words, scroll fallback.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll<HTMLElement>('.wd').forEach((h) => {
+        let i = 0;
+        const walk = (node: Node) => {
+          [...node.childNodes].forEach((n) => {
+            if (n.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              (n.textContent || '').split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.append(part); return; }
+                const w = document.createElement('span'); w.className = 'w';
+                const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--d', `${0.15 + i++ * 0.07}s`);
+                w.append(s); frag.append(w);
+              });
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1) walk(n);
+          });
+        };
+        walk(h);
+      });
+      // Stagger grid children.
+      document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((g) =>
+        [...g.children].forEach((c, k) => { c.classList.add('rv'); (c as HTMLElement).style.setProperty('--d', `${Math.min(k * 0.08, 0.6)}s`); })
+      );
+      const targets = [...document.querySelectorAll<HTMLElement>('.rv, .wd')];
+      const show = (el: Element) => el.classList.add('in');
+      if (reduce || !('IntersectionObserver' in window)) targets.forEach(show);
+      else {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0.12 });
+        targets.forEach((t) => io.observe(t));
+        // setTimeout, not rAF: background tabs pause animation frames.
+        setTimeout(() => document.querySelectorAll('.hero .wd, .hero .rv').forEach(show), 60);
+        // Fallback for fast scrolls.
+        addEventListener('scroll', () => {
+          const lim = innerHeight * 0.95;
+          targets.forEach((t) => { if (!t.classList.contains('in') && t.getBoundingClientRect().top < lim) show(t); });
+        }, { passive: true });
+      }
+    </script>
+  </body>
+</html>

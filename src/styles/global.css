@@ -1,0 +1,113 @@
+/* CFO-911 global styles.
+   Brand: approved UX Blueprint, Section 12 (Libre Baskerville + Inter, navy, bronze/gold accents only).
+   Techniques: Webtec design playbook (hairlines, soft long shadows, pill buttons, glass card, WOW motion). */
+
+:root {
+  --navy: #1f3864;
+  --deep: #142848;
+  --ink: #0e1d36;
+  --steel: #4a6a8f;
+  --charcoal: #2b2f36;
+  --mute: #5b6575;
+  --paper: #ffffff;
+  --mist: #f4f5f7;
+  --line: rgba(20, 40, 72, 0.12);
+  --bronze: #8a6420;
+  --bronze-dk: #6f4f17;
+  --gold: #c9a24b;
+  --gold-lt: #e9d9b0;
+
+  --serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --wrap: 1280px;
+  --gutter: 40px;
+  --pad: 104px;
+  --r-card: 16px;
+  --shadow: 0 40px 80px -30px rgba(14, 29, 54, 0.28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 1024px) { :root { --gutter: 32px; --pad: 80px; } }
+@media (max-width: 767px) { :root { --gutter: 24px; --pad: 64px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--charcoal);
+  font: 400 18px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); margin: 0; text-wrap: balance; }
+h1 { font-size: 56px; line-height: 1.12; letter-spacing: -0.015em; }
+h2 { font-size: 40px; line-height: 1.18; letter-spacing: -0.01em; }
+h3 { font-size: 24px; line-height: 1.3; }
+p, li { text-wrap: pretty; }
+@media (max-width: 767px) { h1 { font-size: 40px; } h2 { font-size: 32px; } }
+
+.lead { font-size: 24px; line-height: 1.5; color: var(--mute); }
+@media (max-width: 767px) { .lead { font-size: 18px; } }
+.small { font-size: 16px; }
+.label { font: 600 14px/1.4 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
+em.accent { font-style: italic; color: var(--steel); }
+
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: var(--pad) 0; }
+.dark { background: var(--deep); color: rgba(255, 255, 255, 0.82); }
+.dark h1, .dark h2, .dark h3 { color: #fff; }
+.dark .label { color: var(--gold); }
+.dark .lead { color: rgba(255, 255, 255, 0.78); }
+
+/* Buttons: pill, sentence case, bronze (passes AA with white). */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 14px 30px; border-radius: 999px; border: 1px solid transparent;
+  font: 600 16px/1.2 var(--sans); white-space: nowrap; cursor: pointer;
+  transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--bronze); color: #fff; box-shadow: 0 12px 30px -10px rgba(138, 100, 32, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.btn.primary:hover { background: var(--bronze-dk); }
+.btn.gold { background: var(--gold); color: var(--ink); }
+.btn.gold:hover { background: var(--gold-lt); }
+.btn.ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+.dark .btn.ghost, .on-photo .btn.ghost { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+.arrow::after { content: '\2192'; transition: transform 0.2s var(--ease); }
+.arrow:hover::after { transform: translateX(3px); }
+
+.textlink { font-weight: 600; color: var(--navy); display: inline-flex; gap: 8px; align-items: center; }
+.dark .textlink { color: var(--gold-lt); }
+
+/* Photo slot: real image when provided, otherwise a quiet navy field. */
+.photo { position: relative; overflow: hidden; border-radius: var(--r-card); background: linear-gradient(135deg, #2a4775, var(--deep) 70%); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo.empty::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 22px);
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip:focus { top: 16px; }
+
+/* ---------- WOW motion (playbook Part 4) ---------- */
+.wow-js .rv { opacity: 0; transform: translateY(64px) scale(0.985); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
+.wow-js .rv.in { opacity: 1; transform: none; }
+.wow-js .wd .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.wow-js .wd .w > span { display: inline-block; transform: translateY(108%); transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0s); }
+.wow-js .wd.in .w > span { transform: none; }
+.wow-js .pop { animation: wowpop 1s var(--ease) var(--d, 0s) both; }
+@keyframes wowpop { from { opacity: 0; transform: translateY(40px) scale(0.94); } }
+@media (prefers-reduced-motion: reduce) {
+  .wow-js .rv, .wow-js .wd .w > span, .wow-js .pop { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

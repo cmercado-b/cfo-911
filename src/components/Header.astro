@@ -1,0 +1,177 @@
+---
+import Logo from './Logo.astro';
+import { u, company, mainNav, managementConsulting, financialAdvisory, situations, about } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => path.startsWith(u(href));
+---
+<header class="hdr">
+  <div class="wrap bar">
+    <Logo />
+
+    <nav class="menu" aria-label="Main">
+      {mainNav.map((item) =>
+        item.mega ? (
+          <div class="item" data-mega>
+            <button type="button" aria-expanded="false" aria-controls={`mega-${item.mega}`} class:list={{ active: isActive(item.href) }}>
+              {item.label}<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            </button>
+            {item.mega === 'services' ? (
+              <div class="mega" id="mega-services">
+                <div class="wrap grid4">
+                  <div>
+                    <p class="label">Management Consulting</p>
+                    <ul>{managementConsulting.map((l) => <li><a href={u(l.href)}><strong>{l.label}</strong><span>{l.note}</span></a></li>)}</ul>
+                  </div>
+                  <div>
+                    <p class="label">Financial Advisory</p>
+                    <ul>{financialAdvisory.map((l) => <li><a href={u(l.href)}><strong>{l.label}</strong><span>{l.note}</span></a></li>)}</ul>
+                    <a class="textlink arrow all" href={u('/services/')}>All services</a>
+                  </div>
+                  <div>
+                    <p class="label">By situation</p>
+                    <ul class="plain">{situations.map((s) => <li><a href={u(s.href)}>{s.label}</a></li>)}</ul>
+                  </div>
+                  <aside class="feature">
+                    <p class="label">Not sure where to start?</p>
+                    <p class="ft">See the problems we are brought in to solve, and the companies we fit best.</p>
+                    <a class="btn primary arrow" href={u('/are-we-for-you/')}>Are We For You?</a>
+                  </aside>
+                </div>
+              </div>
+            ) : (
+              <div class="mega small" id="mega-about">
+                <div class="wrap grid-about">
+                  <ul>{about.map((l) => <li><a href={u(l.href)}><strong>{l.label}</strong><span>{l.note}</span></a></li>)}</ul>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <a class:list={['top', { active: isActive(item.href) }]} href={u(item.href)}>{item.label}</a>
+        )
+      )}
+    </nav>
+
+    <a class="btn primary cta" href={company.phoneHref}>Give Us a Call</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="dtop wrap">
+    <Logo />
+    <button class="close" type="button" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="wrap dnav" aria-label="Mobile">
+    <details>
+      <summary>Services</summary>
+      <p class="label">Management Consulting</p>
+      {managementConsulting.map((l) => <a href={u(l.href)}>{l.label}</a>)}
+      <p class="label">Financial Advisory</p>
+      {financialAdvisory.map((l) => <a href={u(l.href)}>{l.label}</a>)}
+      <p class="label">By situation</p>
+      {situations.map((s) => <a href={u(s.href)}>{s.label}</a>)}
+    </details>
+    <a class="row" href={u('/are-we-for-you/')}>Are We For You?</a>
+    <details>
+      <summary>About</summary>
+      {about.map((l) => <a href={u(l.href)}>{l.label}</a>)}
+    </details>
+    <a class="row" href={u('/insights/')}>Insights</a>
+    <a class="row" href={u('/contact-us/')}>Contact Us</a>
+    <div class="dcta">
+      <a class="btn primary" href={company.phoneHref}>Give Us a Call</a>
+      <a class="btn ghost" href={`mailto:${company.email}`}>Email Us</a>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); }
+  .bar { height: 80px; display: flex; align-items: center; gap: 32px; }
+  .menu { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .menu .top, .menu button {
+    font: 500 16px/1 var(--sans); color: var(--charcoal); background: none; border: 0; cursor: pointer;
+    padding: 12px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .menu .top:hover, .menu button:hover { text-decoration: none; background: var(--mist); }
+  .menu .active { color: var(--navy); font-weight: 600; }
+  .item.open > button { background: var(--mist); }
+  .item.open > button svg { transform: rotate(180deg); }
+  .menu svg { transition: transform 0.2s; }
+  .cta { margin-left: 8px; }
+
+  .mega {
+    position: absolute; left: 0; right: 0; top: 80px; background: #fff;
+    border-top: 1px solid var(--line); box-shadow: 0 40px 60px -30px rgba(14, 29, 54, 0.25);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+  }
+  .item.open > .mega { opacity: 1; visibility: visible; transform: none; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr 0.9fr 320px; gap: 40px; padding-top: 40px; padding-bottom: 48px; }
+  .grid-about { padding-top: 32px; padding-bottom: 40px; }
+  .grid-about ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 40px; }
+  .mega ul { list-style: none; margin: 16px 0 0; padding: 0; }
+  .mega li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .mega li a:hover { text-decoration: none; }
+  .mega li a:hover strong { color: var(--bronze); }
+  .mega strong { display: block; font: 600 16px/1.3 var(--sans); color: var(--ink); transition: color 0.2s; }
+  .mega li span { display: block; font-size: 14px; color: var(--mute); margin-top: 2px; }
+  .mega .plain a { font-size: 16px; color: var(--ink); }
+  .all { margin-top: 20px; font-size: 16px; }
+  .feature { background: var(--deep); color: rgba(255, 255, 255, 0.82); border-radius: var(--r-card); padding: 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .feature .label { color: var(--gold); }
+  .ft { font-family: var(--serif); font-size: 20px; line-height: 1.45; color: #fff; }
+
+  .burger { display: none; margin-left: auto; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+  .burger span { width: 18px; height: 1.5px; background: var(--ink); }
+
+  /* Drawer fades, never slides (playbook 2.3). */
+  .drawer { position: fixed; inset: 0; z-index: 60; background: #fff; overflow: auto; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+  .drawer.on { opacity: 1; visibility: visible; }
+  .dtop { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+  .close { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+  .dnav { padding-bottom: 48px; }
+  .dnav summary, .dnav .row { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font: 400 24px/1.3 var(--serif); color: var(--ink); cursor: pointer; list-style: none; }
+  .dnav summary::-webkit-details-marker { display: none; }
+  .dnav summary::after { content: '+'; font: 300 28px var(--sans); color: var(--bronze); }
+  .dnav details[open] summary::after { content: '\2212'; }
+  .dnav details a { display: block; padding: 10px 0 10px 4px; font-size: 18px; color: var(--charcoal); }
+  .dnav details .label { margin: 20px 0 4px; }
+  .dcta { display: grid; gap: 12px; margin-top: 32px; }
+  .dcta .btn { width: 100%; min-height: 56px; }
+
+  @media (max-width: 1100px) {
+    .menu, .mega, .cta { display: none; }
+    .burger { display: flex; }
+  }
+</style>
+
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('[data-mega]')];
+  let hideT: number | undefined;
+  const closeAll = () => items.forEach((x) => { x.classList.remove('open'); x.querySelector('button')!.setAttribute('aria-expanded', 'false'); });
+  items.forEach((d) => {
+    const b = d.querySelector('button')!;
+    const open = () => {
+      clearTimeout(hideT);
+      items.forEach((x) => { x.classList.toggle('open', x === d); x.querySelector('button')!.setAttribute('aria-expanded', String(x === d)); });
+    };
+    d.addEventListener('mouseenter', open);
+    d.addEventListener('mouseleave', () => { hideT = window.setTimeout(closeAll, 150); });
+    b.addEventListener('click', () => (d.classList.contains('open') ? closeAll() : open()));
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); setDrawer(false); } });
+
+  const drawer = document.getElementById('drawer')!;
+  const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+  const setDrawer = (on: boolean) => {
+    drawer.classList.toggle('on', on);
+    drawer.setAttribute('aria-hidden', String(!on));
+    burger.setAttribute('aria-expanded', String(on));
+    document.body.style.overflow = on ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => setDrawer(true));
+  drawer.querySelector('.close')!.addEventListener('click', () => setDrawer(false));
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+</script>

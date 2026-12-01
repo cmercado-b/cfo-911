@@ -1,0 +1,361 @@
+---
+import Base from '../layouts/Base.astro';
+import { u, company, situations, managementConsulting, financialAdvisory, team } from '../data/site';
+import { img, images } from '../lib/img';
+
+const heroImg = img(images.hero);
+const servicesImg = img(images.services);
+const investorsImg = img(images.investors);
+const charlesImg = img(images.charles);
+const years = new Date().getFullYear() - company.founded;
+
+const takeOn = [...managementConsulting, ...financialAdvisory].map((s) => s.label);
+const homeTeam = team.filter((p) => p.homepage);
+const facts = [
+  { big: String(company.founded), small: 'Founded, with senior executives in the seat ever since' },
+  { big: '$10–300M', small: 'Typical client revenue' },
+  { big: 'Public & private', small: 'Middle market private and small cap public companies' },
+  { big: 'U.S. & Canada', small: 'Where our executives work' },
+];
+const steps = [
+  { n: '01', t: 'Take the seat', d: 'A senior executive joins your team on-site, with the authority to act.' },
+  { n: '02', t: 'Do the work', d: 'Reporting, cash, lenders, systems and people. Hands on, every week.' },
+  { n: '03', t: 'Hand it back', d: 'A clear end date, a stronger team and a business ready for what comes next.' },
+];
+const investorServices = [
+  { t: 'Access to Capital', d: 'Debt and equity raises prepared and run from the CFO seat.', href: '/services/access-to-capital/' },
+  { t: 'M&A Advisory', d: 'Diligence, integration and the numbers a buyer or seller can trust.', href: '/services/mergers-acquisitions/' },
+  { t: 'Interim CFO for portfolio companies', d: 'A steady hand when a portfolio company loses its CFO.', href: '/services/interim-cfo/' },
+];
+---
+<Base
+  title="CFO-911 | Interim CEO, CFO and COO Leadership"
+  description="Senior management consulting and financial advisory expertise. CFO-911 places experienced interim CEOs, CFOs and COOs in middle market companies. Contact us."
+>
+  <!-- 1. Hero -->
+  <section class="hero on-photo">
+    <div class="bg" aria-hidden="true">
+      {heroImg && <img src={heroImg} alt="" fetchpriority="high" />}
+    </div>
+    <div class="wrap inner">
+      <div class="copy">
+        <p class="label rv">{company.tagline}</p>
+        <h1 class="wd">Experienced <em class="accent">CEO and CFO</em> leadership when it matters most.</h1>
+        <p class="lead rv" style="--d:.5s">Our senior executives step in on-site and do the work.</p>
+        <div class="act rv" style="--d:.6s">
+          <a class="btn primary" href={company.phoneHref}>Have questions? Give us a call</a>
+          <span class="div" aria-hidden="true"></span>
+          <a class="tel" href={company.phoneHref}><span class="label">Call CFO-911</span><strong>{company.phone}</strong></a>
+        </div>
+      </div>
+      <figure class="quote glass pop" style="--d:.8s">
+        <blockquote>&ldquo;{company.sfbj.quote}&rdquo;</blockquote>
+        <figcaption>
+          <strong>{company.sfbj.who}</strong>
+          <span>Featured in the {company.sfbj.where}, {company.sfbj.date}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Credibility -->
+  <section class="section cred">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="rv">For {years} years, companies have called us at a turning point.</h2>
+        <p class="lead rv" style="--d:.1s">CFO-911 places senior CEOs, CFOs and COOs inside growing companies. They take the seat, lead the team and do the work until the job is done.</p>
+      </div>
+      <dl class="facts" data-stagger>
+        {facts.map((f) => <div><dt>{f.big}</dt><dd>{f.small}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Marquee -->
+  <section class="band" aria-label="What we take on">
+    <div class="wrap bandin">
+      <p class="label">What we take on</p>
+      <div class="logos">
+        <ul class="marq">
+          {[...takeOn, ...takeOn].map((t, i) => <li aria-hidden={i >= takeOn.length ? 'true' : undefined}>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Situations -->
+  <section class="section sit">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label rv">When it is time to call</p>
+          <h2 class="rv">Most clients come to us after a specific event.</h2>
+        </div>
+        <p class="rv">Find the line that sounds like your company. Each one shows who steps in and what they take off your plate.</p>
+      </div>
+      <div class="table" role="table" aria-label="Situations and who steps in">
+        <div class="tr th" role="row">
+          <span role="columnheader">If this is happening</span>
+          <span role="columnheader">We put in place</span>
+          <span role="columnheader">What they take on</span>
+        </div>
+        {situations.map((s, i) => (
+          <a class="tr rv" style={`--d:${i * 0.06}s`} role="row" href={u(s.href)}>
+            <span role="cell" class="s">{s.label}</span>
+            <span role="cell" class="r">{s.role}</span>
+            <span role="cell" class="t">{s.takes}<i aria-hidden="true">&rarr;</i></span>
+          </a>
+        ))}
+      </div>
+      <div class="fit rv">
+        <p>Not on the list? Many engagements start with a question that does not fit a box.</p>
+        <a class="btn ghost arrow" href={u('/are-we-for-you/')}>See If We Fit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Services -->
+  <section class="section svc">
+    <div class="wrap grid">
+      <div>
+        <p class="label rv">Services</p>
+        <h2 class="rv">Management consulting and financial advisory, under one roof.</h2>
+        <div class="cols">
+          <div class="rv">
+            <h3>Management Consulting</h3>
+            <ul>{managementConsulting.map((l) => <li><a href={u(l.href)}><span>{l.label}</span><small>{l.note}</small></a></li>)}</ul>
+          </div>
+          <div class="rv" style="--d:.1s">
+            <h3>Financial Advisory</h3>
+            <ul>{financialAdvisory.map((l) => <li><a href={u(l.href)}><span>{l.label}</span><small>{l.note}</small></a></li>)}</ul>
+          </div>
+        </div>
+      </div>
+      <div class:list={['photo', 'rv', { empty: !servicesImg }]}>
+        {servicesImg && <img src={servicesImg} alt="Hands working through financial figures at a laptop" loading="lazy" />}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How we work -->
+  <section class="section dark how">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv">How we work</p>
+        <h2 class="rv">We do the work, not just advise on it.</h2>
+      </div>
+      <ol class="steps" data-stagger>
+        {steps.map((s) => <li><span class="num">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+      <a class="textlink arrow rv" href={u('/how-we-work/')}>How an engagement works</a>
+    </div>
+  </section>
+
+  <!-- 7. Team -->
+  <section class="section team">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label rv">Our people</p>
+          <h2 class="rv">The people who do the work.</h2>
+        </div>
+        <a class="btn ghost arrow rv" href={u('/our-cfos/')}>Meet our CFOs</a>
+      </div>
+      <ul class="tiles" data-stagger>
+        {homeTeam.map((p) => {
+          const photo = p.name.startsWith('Charles') ? charlesImg : undefined;
+          return (
+            <li>
+              <div class:list={['tile', { has: photo }]}>
+                {photo ? <img src={photo} alt={p.name} loading="lazy" /> : <span aria-hidden="true">{p.initials}</span>}
+              </div>
+              <h3>{p.name}</h3>
+              <p class="role">{p.role}</p>
+              {p.calendly && <a class="talk" href={p.calendly} target="_blank" rel="noopener">Talk to Charles <span aria-hidden="true">&#8599;</span></a>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Investors -->
+  <section class="section inv">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="label rv">For investors</p>
+        <h2 class="rv">A senior team your portfolio companies can lean on.</h2>
+        <p class="lead rv">Private equity firms, lenders and family offices bring us in when a portfolio company needs capital, a transaction or steady financial leadership.</p>
+        <ul class="list" data-stagger>
+          {investorServices.map((s) => <li><a href={u(s.href)}><strong>{s.t}</strong><span>{s.d}</span><i aria-hidden="true">&rarr;</i></a></li>)}
+        </ul>
+      </div>
+      <div class="media rv">
+        <div class:list={['photo', { empty: !investorsImg }]}>
+          {investorsImg && <img src={investorsImg} alt="Financial statements and a calculator on a desk" loading="lazy" />}
+        </div>
+        <div class="proofcard">
+          <p class="label">Capital raised</p>
+          <p>Our managing director has raised more than <strong>$500 million in equity</strong> and <strong>$2.5 billion in debt</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* 1. Hero */
+  .hero { position: relative; color: #fff; overflow: hidden; background: var(--deep); }
+  .bg { position: absolute; inset: 0; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 29, 54, 0.96) 0%, rgba(20, 40, 72, 0.86) 45%, rgba(20, 40, 72, 0.35) 100%); }
+  .bg::before { content: ''; position: absolute; width: 1100px; height: 1100px; right: -340px; top: -460px; background: radial-gradient(closest-side, rgba(201, 162, 75, 0.16), transparent); z-index: 1; }
+  .inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 380px; gap: 64px; align-items: end; padding-top: 128px; padding-bottom: var(--pad); min-height: 680px; }
+  .hero .label { color: var(--gold-lt); }
+  .hero h1 { color: #fff; margin-top: 20px; max-width: 15ch; }
+  .hero h1 .accent { color: var(--gold-lt); }
+  .hero .lead { color: rgba(255, 255, 255, 0.84); margin-top: 24px; max-width: 30ch; }
+  .act { display: flex; align-items: center; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+  .div { width: 1px; height: 48px; background: rgba(255, 255, 255, 0.3); }
+  .tel { display: grid; gap: 2px; color: #fff; }
+  .tel:hover { text-decoration: none; }
+  .tel .label { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+  .tel strong { font-size: 24px; font-weight: 700; }
+  .glass { background: rgba(14, 29, 54, 0.6); backdrop-filter: blur(14px) saturate(1.3); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--r-card); box-shadow: var(--shadow); }
+  .quote { margin: 0; padding: 32px; }
+  .quote blockquote { margin: 0; font: italic 400 24px/1.45 var(--serif); color: #fff; }
+  .quote figcaption { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.16); display: grid; gap: 2px; font-size: 14px; color: rgba(255, 255, 255, 0.72); }
+  .quote strong { color: var(--gold-lt); font-size: 16px; }
+
+  /* 2. Credibility */
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+  .intro h2 { max-width: 16ch; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 80px 0 0; border-top: 1px solid var(--line); }
+  .facts div { padding: 32px 32px 0 0; }
+  .facts div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+  .facts dt { font: 400 32px/1.2 var(--serif); color: var(--navy); }
+  .facts dd { margin: 12px 0 0; font-size: 16px; color: var(--mute); }
+
+  /* 3. Marquee band */
+  .band { background: var(--deep); padding: 32px 0; }
+  .bandin { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; }
+  .band .label { color: var(--gold); margin: 0; }
+  .logos { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marq { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: mq 50s linear infinite; }
+  .marq li { display: flex; align-items: center; white-space: nowrap; font: 400 24px/1.3 var(--serif); color: #fff; }
+  .marq li::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin: 0 32px; }
+  .band:hover .marq, .band:focus-within .marq { animation-play-state: paused; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marq { animation: none; } }
+
+  /* 4. Situations */
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 56px; }
+  .head .label { margin-bottom: 16px; }
+  .sit .head > p { color: var(--mute); }
+  .table { border-top: 1px solid var(--ink); }
+  .tr { display: grid; grid-template-columns: 1.1fr 1fr 1.3fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .th { padding: 16px 0; font: 600 14px/1.4 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
+  a.tr { transition: background 0.25s, padding 0.25s var(--ease); }
+  a.tr:hover { text-decoration: none; background: var(--mist); padding-left: 16px; padding-right: 16px; }
+  .tr .s { font: 400 24px/1.3 var(--serif); color: var(--ink); }
+  .tr .r { font-weight: 600; color: var(--navy); }
+  .tr .t { font-size: 16px; color: var(--mute); display: flex; justify-content: space-between; gap: 16px; }
+  .tr .t i { font-style: normal; color: var(--bronze); transition: transform 0.2s; }
+  a.tr:hover .t i { transform: translateX(4px); }
+  .fit { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+  .fit p { color: var(--mute); }
+
+  /* 5. Services */
+  .svc { background: var(--mist); }
+  .svc .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: stretch; }
+  .svc h2 { margin-top: 16px; max-width: 18ch; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+  .cols h3 { font-size: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+  .cols ul { list-style: none; margin: 0; padding: 0; }
+  .cols a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cols a:hover { text-decoration: none; }
+  .cols a span { display: block; font-weight: 600; color: var(--ink); transition: color 0.2s; }
+  .cols a:hover span { color: var(--bronze); }
+  .cols small { display: block; font-size: 14px; color: var(--mute); margin-top: 2px; }
+  .svc .photo { min-height: 560px; height: 100%; }
+
+  /* 6. How we work */
+  .how { background: var(--deep); }
+  .how .head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 64px; }
+  .how .head .label { margin: 0; }
+  .steps { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .steps li { padding-top: 32px; border-top: 3px solid var(--gold); }
+  .num { display: block; font: 400 56px/1 var(--serif); color: rgba(255, 255, 255, 0.22); margin-bottom: 24px; }
+  .steps h3 { margin-bottom: 12px; }
+  .steps p { color: rgba(255, 255, 255, 0.76); }
+
+  /* 7. Team */
+  .team .head { margin-bottom: 48px; }
+  .team .head .btn { justify-self: end; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .tile { aspect-ratio: 1; border-radius: var(--r-card); overflow: hidden; background: var(--mist); display: grid; place-items: center; margin-bottom: 20px; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .tile span { font: 400 48px var(--serif); color: var(--navy); opacity: 0.7; }
+  .tiles h3 { font-size: 20px; }
+  .role { margin-top: 4px; font-size: 16px; color: var(--mute); }
+  .talk { display: inline-flex; gap: 6px; margin-top: 12px; font-weight: 600; font-size: 16px; color: var(--bronze); }
+
+  /* 8. Investors */
+  .inv { border-top: 1px solid var(--line); }
+  .inv .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: stretch; }
+  .inv h2 { margin-top: 16px; max-width: 16ch; }
+  .inv .lead { margin-top: 24px; }
+  .list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .list a { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .list a:hover { text-decoration: none; }
+  .list strong { color: var(--ink); font-weight: 600; transition: color 0.2s; }
+  .list a:hover strong { color: var(--bronze); }
+  .list span { grid-column: 1; font-size: 16px; color: var(--mute); }
+  .list i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: var(--bronze); }
+  .media { position: relative; min-height: 520px; }
+  .media .photo { position: absolute; inset: 0 0 64px 0; }
+  .proofcard { position: absolute; right: 0; bottom: 0; width: min(380px, 90%); padding: 28px 32px; border-radius: var(--r-card); background: var(--navy); color: rgba(255, 255, 255, 0.86); box-shadow: var(--shadow); }
+  .proofcard .label { color: var(--gold); margin-bottom: 8px; }
+  .proofcard strong { color: #fff; }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .inner { grid-template-columns: 1fr; min-height: 0; padding-top: 96px; }
+    .quote { max-width: 520px; }
+    .intro, .head, .svc .grid, .inv .grid { grid-template-columns: 1fr; gap: 32px; }
+    .team .head .btn { justify-self: start; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .svc .photo { min-height: 420px; }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .tiles { grid-template-columns: repeat(3, 1fr); }
+  }
+  /* Phone */
+  @media (max-width: 767px) {
+    .bg::after { background: linear-gradient(180deg, rgba(14, 29, 54, 0.9), rgba(20, 40, 72, 0.94)); }
+    .inner { padding-top: 64px; gap: 40px; }
+    .act .btn { width: 100%; min-height: 56px; }
+    .div { display: none; }
+    .act { gap: 16px; }
+    .tel { width: 100%; text-align: center; }
+    .quote { padding: 24px; }
+    .quote blockquote { font-size: 20px; }
+    .facts { grid-template-columns: 1fr; margin-top: 48px; }
+    .facts div, .facts div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .bandin { grid-template-columns: 1fr; gap: 16px; }
+    .marq li { font-size: 18px; }
+    .th { display: none; }
+    .tr { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
+    .tr .s { font-size: 22px; }
+    .fit .btn { width: 100%; }
+    .cols { grid-template-columns: 1fr; }
+    .svc .photo { min-height: 300px; }
+    .num { font-size: 40px; }
+    .tiles { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+    .tile span { font-size: 36px; }
+    .tiles h3 { font-size: 18px; }
+    .media { min-height: 0; }
+    .media .photo { position: relative; inset: auto; height: 300px; }
+    .proofcard { position: relative; width: auto; margin: -40px 16px 0; padding: 24px; }
+  }
+</style>
