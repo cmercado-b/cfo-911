@@ -6,7 +6,7 @@ const { light = false } = Astro.props;
 const src = img(light ? images.logoWhite : images.logo);
 ---
 <a href={u('/')} class:list={['logo', { light }]} aria-label="CFO-911 home">
-  {src ? <img src={src} alt="CFO-911" width="168" height="48" /> : (
+  {src ? <img src={src} alt="CFO-911" width="152" height="44" /> : (
     <span class="mark" aria-hidden="true"><span class="cfo">CFO</span><span class="dash"></span><span class="num">911</span></span>
   )}
 </a>
