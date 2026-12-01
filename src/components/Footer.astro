@@ -45,7 +45,7 @@ const cols = [
 </footer>
 
 <style>
-  .ftr { padding: 24px 0 40px; font-size: 15px; }
+  .ftr { padding: 24px 0 40px; font-size: 16px; }
   .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; border-top: 1px solid var(--line); }
   .brand { display: grid; gap: 16px; align-content: start; justify-items: start; }
   .tag { font: 600 26px/1.1 var(--display); letter-spacing: -0.02em; max-width: 16em; margin-top: 8px; }
@@ -55,12 +55,13 @@ const cols = [
   .contact a { font-weight: 600; }
   .contact span { color: var(--mute); }
   .social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; transition: background 0.2s; }
+  .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; font-weight: 600; transition: background 0.2s; }
   .pill:hover { background: var(--panel); }
+  nav .mono { color: var(--ink); font-size: 16px; }
   nav ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
   nav a { color: var(--ink); }
   nav a:hover, .contact a:hover { color: var(--blue); }
-  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--mute); }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--mute); }
   .legal .links { display: flex; gap: 24px; }
   @media (max-width: 1024px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (max-width: 767px) { .ftr { padding-bottom: 110px; } .top { grid-template-columns: 1fr; } }
