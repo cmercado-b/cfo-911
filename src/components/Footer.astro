@@ -1,46 +1,43 @@
 ---
-// Footer: a brand line plus an index (team rule 29), not stock link columns.
 import Logo from './Logo.astro';
 import { u, company, managementConsulting, financialAdvisory } from '../data/site';
 const year = new Date().getFullYear();
-const services = [...managementConsulting.slice(0, 3), { label: 'Access to Capital', href: '/services/access-to-capital/' }, { label: 'M&A Advisory', href: '/services/mergers-acquisitions/' }, { label: 'All services', href: '/services/' }];
-const companyLinks = [
-  { label: 'Are We For You?', href: '/are-we-for-you/' },
-  { label: 'How We Work', href: '/how-we-work/' },
-  { label: 'Our CFOs', href: '/our-cfos/' },
-  { label: 'History', href: '/history/' },
-  { label: 'Insights', href: '/insights/' },
-  { label: 'Contact Us', href: '/contact-us/' },
+const cols = [
+  { t: 'Management Consulting', links: managementConsulting },
+  { t: 'Financial Advisory', links: financialAdvisory },
+  { t: 'Company', links: [
+    { label: 'Are We For You?', href: '/are-we-for-you/' },
+    { label: 'How We Work', href: '/how-we-work/' },
+    { label: 'Our CFOs', href: '/our-cfos/' },
+    { label: 'History', href: '/history/' },
+    { label: 'Insights', href: '/insights/' },
+    { label: 'Contact Us', href: '/contact-us/' },
+  ] },
 ];
 ---
 <footer class="ftr">
-  <div class="wrap brand">
-    <Logo light />
-    <p class="tag">{company.tagline}.</p>
-    <p class="slogan"><em>&ldquo;{company.slogan}&rdquo;</em> <span>{company.sloganMeaning}</span></p>
+  <div class="wrap top">
+    <div class="brand">
+      <Logo />
+      <p class="tag">{company.tagline}.</p>
+      <p class="slogan"><span class="it">&ldquo;{company.slogan}&rdquo;</span> {company.sloganMeaning}</p>
+      <div class="contact">
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+        <a href={company.phoneHref}>{company.phone}</a>
+        <span>{company.address.join(', ')}</span>
+      </div>
+      <div class="social">
+        <a class="pill" href={company.linkedinCompany} target="_blank" rel="noopener">LinkedIn: CFO-911</a>
+        <a class="pill" href={company.linkedinCharles} target="_blank" rel="noopener">LinkedIn: Charles Dargan</a>
+      </div>
+    </div>
+    {cols.map((c) => (
+      <nav aria-label={c.t}>
+        <p class="mono">{c.t}</p>
+        <ul>{c.links.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
+      </nav>
+    ))}
   </div>
-
-  <div class="wrap index">
-    <div class="row">
-      <p class="label">Services</p>
-      <ul>{services.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
-    </div>
-    <div class="row">
-      <p class="label">Company</p>
-      <ul>{companyLinks.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
-    </div>
-    <div class="row">
-      <p class="label">Contact</p>
-      <ul>
-        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
-        <li><a href={company.phoneHref}>{company.phone}</a></li>
-        <li>{company.address.join(', ')}</li>
-        <li><a href={company.linkedinCompany} target="_blank" rel="noopener">LinkedIn: CFO-911</a></li>
-        <li><a href={company.linkedinCharles} target="_blank" rel="noopener">LinkedIn: Charles Dargan</a></li>
-      </ul>
-    </div>
-  </div>
-
   <div class="wrap legal">
     <span>&copy; {year} CFO-911. All rights reserved.</span>
     <span class="links"><a href={u('/privacy-policy/')}>Privacy</a><a href={u('/terms/')}>Terms</a></span>
@@ -48,25 +45,23 @@ const companyLinks = [
 </footer>
 
 <style>
-  .ftr { background: var(--ink); color: rgba(255, 255, 255, 0.72); padding: 80px 0 40px; font-size: 16px; }
-  .brand { display: grid; grid-template-columns: auto 1fr; gap: 16px 64px; align-items: start; padding-bottom: 56px; }
-  .tag { grid-column: 2; grid-row: 1 / span 2; font: 400 32px/1.3 var(--serif); color: #fff; max-width: 24ch; margin: 0; }
-  .slogan { grid-column: 1; margin: 0; max-width: 30ch; }
-  .slogan em { font-family: var(--serif); color: var(--gold); font-size: 18px; display: block; margin-bottom: 6px; }
-  .index .row { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-  .index .label { margin: 0; color: var(--gold); }
-  .index ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
-  .index a { color: rgba(255, 255, 255, 0.86); }
-  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; }
+  .ftr { padding: 24px 0 40px; font-size: 15px; }
+  .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; border-top: 1px solid var(--line); }
+  .brand { display: grid; gap: 16px; align-content: start; justify-items: start; }
+  .tag { font: 700 26px/1.1 var(--display); letter-spacing: -0.025em; max-width: 16em; margin-top: 8px; }
+  .slogan { color: var(--mute); max-width: 30em; }
+  .slogan .it { color: var(--blue); font-size: 18px; }
+  .contact { display: grid; gap: 4px; margin-top: 8px; }
+  .contact a { font-weight: 600; }
+  .contact span { color: var(--mute); }
+  .social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; transition: background 0.2s; }
+  .pill:hover { background: var(--panel); }
+  nav ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  nav a { color: var(--ink); }
+  nav a:hover, .contact a:hover { color: var(--blue); }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--mute); }
   .legal .links { display: flex; gap: 24px; }
-  @media (max-width: 1024px) {
-    .brand { grid-template-columns: 1fr; }
-    .tag, .slogan { grid-column: 1; grid-row: auto; }
-    .tag { font-size: 24px; }
-  }
-  @media (max-width: 767px) {
-    .ftr { padding-bottom: 112px; } /* room for the sticky contact bar */
-    .index .row { grid-template-columns: 1fr; gap: 12px; }
-    .index ul { flex-direction: column; }
-  }
+  @media (max-width: 1024px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 767px) { .ftr { padding-bottom: 110px; } .top { grid-template-columns: 1fr; } }
 </style>

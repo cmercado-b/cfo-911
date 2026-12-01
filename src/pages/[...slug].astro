@@ -1,6 +1,5 @@
 ---
 // Interim template for every sitemap page that is not hand-built yet.
-// Same photo + gradient hero as the approved sub-page design, then related links.
 import Base from '../layouts/Base.astro';
 import { u, company, sitemapPages, managementConsulting, financialAdvisory, situations, about } from '../data/site';
 import { img, images } from '../lib/img';
@@ -18,63 +17,52 @@ const related =
 const crumbs = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/').split('/').filter(Boolean);
 ---
 <Base title={`${title} | CFO-911`} description={`${lead} CFO-911: ${company.tagline.toLowerCase()}.`}>
-  <section class="shero">
-    <div class="bg" aria-hidden="true">{heroImg && <img src={heroImg} alt="" />}</div>
-    <div class="wrap in">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href={u('/')}>Home</a>
-        {crumbs.slice(0, -1).map((c) => <><span>/</span><a href={u(`/${c}/`)}>{c.replace(/-/g, ' ')}</a></>)}
-      </nav>
-      <p class="label rv">{group}</p>
-      <h1 class="wd">{title}</h1>
-      <p class="lead rv" style="--d:.4s">{lead}</p>
-      <div class="act rv" style="--d:.5s">
-        <a class="btn primary" href={company.phoneHref}>Have questions? Give us a call</a>
-        <span class="div" aria-hidden="true"></span>
-        <a class="tel" href={company.phoneHref}><span class="label">Call CFO-911</span><strong>{company.phone}</strong></a>
+  <section class="hero shero">
+    <div class="wrap grid">
+      <div>
+        <nav class="crumbs mono" aria-label="Breadcrumb">
+          <a href={u('/')}>Home</a>
+          {crumbs.slice(0, -1).map((c) => <><span>/</span><a href={u(`/${c}/`)}>{c.replace(/-/g, ' ')}</a></>)}
+        </nav>
+        <span class="eyebrow rv">{group}</span>
+        <h1 class="wd">{title}</h1>
+        <p class="lead rv" style="--d:.4s">{lead}</p>
+        <div class="btns rv" style="--d:.5s">
+          <a class="btn primary arrow" href={company.phoneHref}>Have questions? Give us a call</a>
+          <a class="btn ghost" href={u('/contact-us/')}>Contact Us</a>
+        </div>
       </div>
+      <div class="ph pop" style="--d:.3s">{heroImg && <img src={heroImg} alt="" />}</div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="label rv">Related</p>
+      <p class="mono rv">Related</p>
       <ul class="rel" data-stagger>
-        {related.map((l) => <li><a href={u(l.href)}><strong>{l.label}</strong>{l.note && <span>{l.note}</span>}<i aria-hidden="true">&rarr;</i></a></li>)}
+        {related.map((l) => <li><a class="card" href={u(l.href)}><strong>{l.label}</strong>{l.note && <span>{l.note}</span>}<i aria-hidden="true">&rarr;</i></a></li>)}
       </ul>
     </div>
   </section>
 </Base>
 
 <style>
-  .shero { position: relative; overflow: hidden; background: var(--deep); color: #fff; }
-  .bg { position: absolute; inset: 0; }
-  .bg img { width: 100%; height: 100%; object-fit: cover; }
-  .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 29, 54, 0.96), rgba(20, 40, 72, 0.82) 50%, rgba(20, 40, 72, 0.4)); }
-  .in { position: relative; padding-top: 72px; padding-bottom: var(--pad); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 40px; text-transform: capitalize; }
-  .shero .label { color: var(--gold-lt); }
-  .shero h1 { color: #fff; margin-top: 16px; max-width: 20ch; }
-  .shero .lead { color: rgba(255, 255, 255, 0.84); margin-top: 20px; max-width: 40ch; }
-  .act { display: flex; align-items: center; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
-  .div { width: 1px; height: 48px; background: rgba(255, 255, 255, 0.3); }
-  .tel { display: grid; gap: 2px; color: #fff; }
-  .tel:hover { text-decoration: none; }
-  .tel .label { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
-  .tel strong { font-size: 24px; }
-  .rel { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; border-top: 1px solid var(--ink); }
-  .rel a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .rel a:hover { text-decoration: none; }
-  .rel strong { color: var(--ink); }
-  .rel a:hover strong { color: var(--bronze); }
+  .shero { position: relative; overflow: hidden; padding: 56px 0 var(--pad); }
+  .shero::before { content: ''; position: absolute; width: 1000px; height: 1000px; right: -300px; top: -460px; background: radial-gradient(closest-side, rgba(11, 123, 192, 0.15), transparent); pointer-events: none; }
+  .shero::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(10, 15, 26, 0.07) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); pointer-events: none; }
+  .grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; font-size: 11px; }
+  .crumbs a:hover { color: var(--blue); }
+  h1 { margin-top: 22px; font-size: clamp(40px, 5vw, 68px); }
+  .lead { margin-top: 20px; max-width: 34em; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .ph { aspect-ratio: 4 / 5; border-radius: 2.2rem; overflow: hidden; background: linear-gradient(135deg, #12304a, var(--night)); box-shadow: var(--shadow); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .rel { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rel a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 24px 26px; box-shadow: none; border-radius: 24px; transition: transform 0.2s var(--ease), box-shadow 0.2s; height: 100%; }
+  .rel a:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .rel span { grid-column: 1; font-size: 14px; color: var(--mute); }
-  .rel i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: var(--bronze); }
-  @media (max-width: 1024px) { .rel { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 767px) {
-    .bg::after { background: linear-gradient(180deg, rgba(14, 29, 54, 0.92), rgba(20, 40, 72, 0.95)); }
-    .in { padding-top: 48px; }
-    .rel { grid-template-columns: 1fr; }
-    .act .btn { width: 100%; min-height: 56px; }
-    .div { display: none; }
-  }
+  .rel i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: var(--blue); }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } .ph { aspect-ratio: 16 / 9; } .rel { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .rel { grid-template-columns: 1fr; } .btns .btn { width: 100%; min-height: 56px; } }
 </style>

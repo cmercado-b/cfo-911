@@ -1,64 +1,43 @@
 ---
-// "Have questions?" closing section. Shared by every page.
-// CRO: one dominant action (the phone), one secondary (contact form), what happens next, proof.
+// Closing panel (playbook 2.5): huge headline, glow from below, one dominant action.
 import { u, company } from '../data/site';
 ---
-<section class="cta dark" aria-labelledby="cta-h">
-  <div class="wrap section grid">
-    <div class="left rv">
-      <p class="label">Have questions?</p>
-      <h2 id="cta-h">Give us a call. A senior executive picks up.</h2>
-      <p class="lead">Tell us what is happening in your company. We will tell you plainly whether we can help.</p>
-
-      <div class="phone">
-        <span class="label">Call us</span>
-        <a href={company.phoneHref}>{company.phone}</a>
-      </div>
-
+<section class="section close-wrap" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="close dark grow">
+      <span class="eyebrow">Have questions?</span>
+      <h2 id="cta-h">Give us a call. <span class="gt">A senior executive picks up.</span></h2>
+      <a class="phone" href={company.phoneHref}>{company.phone}</a>
       <div class="btns">
-        <a class="btn gold arrow" href={u('/contact-us/')}>Contact CFO-911</a>
+        <a class="btn light arrow" href={u('/contact-us/')}>Contact CFO-911</a>
         <a class="btn ghost" href={`mailto:${company.email}`}>{company.email}</a>
       </div>
+      <ol class="next">
+        <li><span class="mono">01</span><strong>We listen</strong><p>A short, confidential conversation about where the company is.</p></li>
+        <li><span class="mono">02</span><strong>We match the executive</strong><p>CEO, CFO or COO experience that fits your situation.</p></li>
+        <li><span class="mono">03</span><strong>We agree on scope</strong><p>A clear role, a clear beginning and a clear end.</p></li>
+      </ol>
     </div>
-
-    <ol class="next rv" style="--d:.12s" aria-label="What happens next">
-      <li class="label head">What happens next</li>
-      <li><span class="n">1</span><div><strong>We listen</strong><p>A short, confidential conversation about where the company is and what it needs.</p></div></li>
-      <li><span class="n">2</span><div><strong>We match the right executive</strong><p>CEO, CFO or COO experience that fits your situation and industry.</p></div></li>
-      <li><span class="n">3</span><div><strong>We agree on scope</strong><p>A clear role, a clear beginning and a clear end.</p></div></li>
-    </ol>
-  </div>
-  <div class="wrap proof rv">
-    <span>Since {company.founded}</span><i></i><span>Featured in the South Florida Business Journal</span><i></i><span>Public and private companies</span>
   </div>
 </section>
 
 <style>
-  .cta { background: var(--ink); position: relative; overflow: hidden; border-bottom: 1px solid rgba(201, 162, 75, 0.35); }
-  .cta::before { content: ''; position: absolute; width: 900px; height: 900px; left: -320px; bottom: -520px; background: radial-gradient(closest-side, rgba(201, 162, 75, 0.14), transparent); pointer-events: none; }
-  .grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 80px; align-items: start; padding-bottom: 0; }
-  .left h2 { margin-top: 16px; max-width: 14ch; font-size: 48px; }
-  .left .lead { margin-top: 24px; max-width: 34ch; }
-  .phone { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-  .phone .label { display: block; margin-bottom: 8px; }
-  .phone a { font: 400 56px/1.1 var(--serif); color: #fff; letter-spacing: -0.01em; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
-  .next { list-style: none; margin: 0; padding: 48px; border-radius: var(--r-card); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); display: grid; gap: 32px; }
-  .next .head { margin-bottom: 0; }
-  .next li:not(.head) { display: grid; grid-template-columns: 40px 1fr; gap: 16px; }
-  .n { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font: 400 18px var(--serif); }
-  .next strong { display: block; color: #fff; font-weight: 600; margin-bottom: 4px; }
-  .next p { font-size: 16px; color: rgba(255, 255, 255, 0.7); }
-  .proof { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 80px; padding-top: 32px; padding-bottom: var(--pad); border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 16px; color: rgba(255, 255, 255, 0.72); }
-  .proof i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 56px; } }
+  .close-wrap { padding-top: 0; }
+  .close { position: relative; overflow: hidden; border-radius: var(--r-panel); padding: 96px 72px 64px; text-align: center; display: grid; justify-items: center; }
+  .close::before { content: ''; position: absolute; width: 1200px; height: 900px; left: 50%; bottom: -620px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(11, 123, 192, 0.55), rgba(11, 123, 192, 0.12) 55%, transparent); pointer-events: none; }
+  .close > * { position: relative; }
+  h2 { margin-top: 22px; font-size: clamp(40px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.035em; max-width: 13em; }
+  .phone { margin-top: 36px; font: 700 clamp(34px, 4.4vw, 56px)/1 var(--display); letter-spacing: -0.03em; color: #fff; }
+  .phone:hover { color: #8fd0ff; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+  .next { list-style: none; margin: 72px 0 0; padding: 32px 0 0; border-top: 1px solid var(--line); width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: left; }
+  .next .mono { color: #8fd0ff; }
+  .next strong { display: block; margin-top: 10px; color: #fff; font-weight: 600; }
+  .next p { margin-top: 4px; font-size: 15px; color: var(--mute); }
+  @media (max-width: 1024px) { .next { grid-template-columns: 1fr; gap: 24px; } }
   @media (max-width: 767px) {
-    .left h2 { font-size: 32px; }
-    .phone a { font-size: 40px; }
+    .close { padding: 56px 20px 40px; }
     .btns .btn { width: 100%; min-height: 56px; }
-    .next { padding: 32px 24px; }
-    .proof { margin-top: 56px; }
-    .proof i { display: none; }
-    .proof span { width: 100%; }
+    .next { margin-top: 48px; }
   }
 </style>

@@ -24,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
     <script is:inline>document.documentElement.classList.add('wow-js');</script>
   </head>
   <body>
@@ -44,15 +44,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <style>
       .mbar { display: none; }
       @media (max-width: 767px) {
-        .mbar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; border-radius: 999px; overflow: hidden; box-shadow: 0 20px 40px -12px rgba(14, 29, 54, 0.5); }
-        .mbar a { display: grid; place-items: center; min-height: 56px; font-weight: 600; font-size: 16px; background: #fff; color: var(--ink); }
-        .mbar a.hl { background: var(--bronze); color: #fff; }
-        .mbar a:hover { text-decoration: none; }
+        .mbar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); box-shadow: 0 20px 40px -12px rgba(10, 15, 26, 0.45); }
+        .mbar a { display: grid; place-items: center; min-height: 52px; border-radius: 999px; font-weight: 600; font-size: 16px; color: var(--ink); }
+        .mbar a.hl { background: var(--blue); color: #fff; }
       }
     </style>
 
     <script>
-      // WOW motion (playbook Part 4): reveals, headline words, scroll fallback.
+      // WOW motion (playbook Part 4) + count-up (3.4) + scaling panels.
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.querySelectorAll<HTMLElement>('.wd').forEach((h) => {
         let i = 0;
@@ -64,7 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
                 if (!part) return;
                 if (/^\s+$/.test(part)) { frag.append(part); return; }
                 const w = document.createElement('span'); w.className = 'w';
-                const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--d', `${0.15 + i++ * 0.07}s`);
+                const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--d', `${0.1 + i++ * 0.07}s`);
                 w.append(s); frag.append(w);
               });
               n.replaceWith(frag);
@@ -73,23 +72,41 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         };
         walk(h);
       });
-      // Stagger grid children.
       document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((g) =>
         [...g.children].forEach((c, k) => { c.classList.add('rv'); (c as HTMLElement).style.setProperty('--d', `${Math.min(k * 0.08, 0.6)}s`); })
       );
-      const targets = [...document.querySelectorAll<HTMLElement>('.rv, .wd')];
-      const show = (el: Element) => el.classList.add('in');
+
+      const count = (el: HTMLElement) => {
+        const n = parseFloat(el.dataset.n || '0'), dec = Number(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+        if (reduce) { el.textContent = pre + n.toFixed(dec) + suf; return; }
+        const t0 = performance.now();
+        const f = (t: number) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = pre + (n * (1 - Math.pow(1 - k, 3))).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(f); };
+        requestAnimationFrame(f);
+      };
+
+      const targets = [...document.querySelectorAll<HTMLElement>('.rv, .wd, [data-n]')];
+      const show = (el: HTMLElement) => {
+        if (el.classList.contains('in')) return;
+        el.classList.add('in');
+        if (el.dataset.n) count(el);
+      };
       if (reduce || !('IntersectionObserver' in window)) targets.forEach(show);
       else {
-        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0.12 });
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target as HTMLElement); io.unobserve(e.target); } }), { threshold: 0.12 });
         targets.forEach((t) => io.observe(t));
-        // setTimeout, not rAF: background tabs pause animation frames.
-        setTimeout(() => document.querySelectorAll('.hero .wd, .hero .rv').forEach(show), 60);
-        // Fallback for fast scrolls.
-        addEventListener('scroll', () => {
+        setTimeout(() => document.querySelectorAll<HTMLElement>('.hero .wd, .hero .rv, .hero [data-n]').forEach(show), 60);
+        const panels = [...document.querySelectorAll<HTMLElement>('.grow')];
+        const onScroll = () => {
           const lim = innerHeight * 0.95;
           targets.forEach((t) => { if (!t.classList.contains('in') && t.getBoundingClientRect().top < lim) show(t); });
-        }, { passive: true });
+          panels.forEach((p) => {
+            const r = p.getBoundingClientRect();
+            const k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.7)));
+            p.style.transform = k >= 1 ? 'none' : `translateY(${56 * (1 - k)}px) scale(${0.93 + 0.07 * k})`;
+          });
+        };
+        addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+        onScroll();
       }
     </script>
   </body>
