@@ -60,10 +60,11 @@ p, li { text-wrap: pretty; }
 .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .section { padding: var(--pad) 0; }
 
-/* Section label: quiet editorial kicker with a short rule (no pill, no glow). */
-.eyebrow { display: inline-flex; align-items: center; gap: 12px; font: 600 14px/1 var(--sans); letter-spacing: 0.04em; color: var(--blue); }
-.eyebrow::before { content: ''; width: 28px; height: 1.5px; background: currentColor; }
-.dark .eyebrow { color: #a9dcff; }
+/* Section label: a small solid square in logo blue, then the label in sentence case. */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1.2 var(--sans); color: var(--ink); }
+.eyebrow::before { content: ''; width: 8px; height: 8px; background: var(--blue); flex-shrink: 0; }
+.dark .eyebrow { color: #fff; }
+.dark .eyebrow::before { background: var(--blue-3); }
 .mono { font: 600 13px/1.3 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--mute); }
 
 /* Buttons. */

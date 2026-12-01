@@ -87,11 +87,12 @@ const isActive = (href: string) => path.startsWith(u(href));
 </div>
 
 <style>
-  .hdr { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); }
+  .hdr { position: sticky; top: 0; z-index: 50; background: transparent; border-bottom: 1px solid transparent; transition: background 0.3s, border-color 0.3s, box-shadow 0.3s; }
+  .hdr.scrolled, .hdr:has(.item.open) { background: #fff; border-bottom-color: var(--line); box-shadow: 0 10px 30px -20px rgba(10, 15, 26, 0.25); }
   .bar { height: 76px; display: flex; align-items: center; gap: 24px; }
-  .menu { display: flex; align-items: center; gap: 2px; margin-left: auto; padding: 4px; border-radius: 999px; background: rgba(10, 15, 26, 0.04); }
+  .menu { display: flex; align-items: center; gap: 2px; margin-left: auto; padding: 4px; border-radius: 999px; background: transparent; }
   .menu .top, .menu button { font: 500 15px/1 var(--sans); color: var(--ink); background: none; border: 0; cursor: pointer; padding: 11px 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
-  .menu .top:hover, .menu button:hover, .item.open > button { background: #fff; box-shadow: 0 2px 8px -2px rgba(10, 15, 26, 0.12); }
+  .menu .top:hover, .menu button:hover, .item.open > button { background: var(--panel); }
   .menu .active { color: var(--blue); }
   .item.open > button svg { transform: rotate(180deg); }
   .menu svg { transition: transform 0.2s; }
@@ -136,6 +137,10 @@ const isActive = (href: string) => path.startsWith(u(href));
 </style>
 
 <script>
+  const hdr = document.querySelector<HTMLElement>('.hdr')!;
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
   const items = [...document.querySelectorAll<HTMLElement>('[data-mega]')];
   let hideT: number | undefined;
   const closeAll = () => items.forEach((x) => { x.classList.remove('open'); x.querySelector('button')!.setAttribute('aria-expanded', 'false'); });
