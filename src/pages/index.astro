@@ -93,20 +93,21 @@ const investorServices = [
         </div>
         <p class="rv">Find the line that sounds like your company. Each one shows who steps in and what they take off your plate.</p>
       </div>
-      <div class="table" role="table" aria-label="Situations and who steps in">
-        <div class="tr th" role="row">
-          <span role="columnheader">If this is happening</span>
-          <span role="columnheader">We put in place</span>
-          <span role="columnheader">What they take on</span>
-        </div>
+      <ul class="table">
         {situations.map((s, i) => (
-          <a class="tr rv" style={`--d:${i * 0.06}s`} role="row" href={u(s.href)}>
-            <span role="cell" class="s">{s.label}</span>
-            <span role="cell" class="r">{s.role}</span>
-            <span role="cell" class="t">{s.takes}<i aria-hidden="true">&rarr;</i></span>
-          </a>
+          <li class="rv" style={`--d:${i * 0.06}s`}>
+            <a class="tr" href={u(s.href)}>
+              <span class="no" aria-hidden="true">0{i + 1}</span>
+              <span class="s">{s.label}</span>
+              <span class="fix">
+                <span class="r">{s.role}</span>
+                <span class="t">{s.takes}</span>
+              </span>
+              <i aria-hidden="true">&rarr;</i>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
       <div class="fit rv">
         <p>Not on the list? Many engagements start with a question that does not fit a box.</p>
         <a class="btn ghost arrow" href={u('/are-we-for-you/')}>See If We Fit</a>
@@ -252,16 +253,20 @@ const investorServices = [
   .head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 56px; }
   .head .label { margin-bottom: 16px; }
   .sit .head > p { color: var(--mute); }
-  .table { border-top: 1px solid var(--ink); }
-  .tr { display: grid; grid-template-columns: 1.1fr 1fr 1.3fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .th { padding: 16px 0; font: 600 14px/1.4 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
-  a.tr { transition: background 0.25s, padding 0.25s var(--ease); }
-  a.tr:hover { text-decoration: none; background: var(--mist); padding-left: 16px; padding-right: 16px; }
-  .tr .s { font: 400 24px/1.3 var(--serif); color: var(--ink); }
+  .table { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); isolation: isolate; }
+  .table li { border-bottom: 1px solid var(--line); }
+  .tr { position: relative; display: grid; grid-template-columns: 56px 1fr 1.15fr 32px; gap: 32px; padding: 32px 0; align-items: center; }
+  /* Hover fill sits behind the row, so text never shifts. */
+  .tr::before { content: ''; position: absolute; inset: 0 -20px; border-radius: 12px; background: var(--mist); opacity: 0; transition: opacity 0.25s; z-index: -1; }
+  .tr:hover { text-decoration: none; }
+  .tr:hover::before { opacity: 1; }
+  .tr .no { font: 400 16px/1 var(--serif); color: var(--gold); }
+  .tr .s { font: 400 28px/1.25 var(--serif); color: var(--ink); }
+  .tr .fix { display: grid; gap: 4px; }
   .tr .r { font-weight: 600; color: var(--navy); }
-  .tr .t { font-size: 16px; color: var(--mute); display: flex; justify-content: space-between; gap: 16px; }
-  .tr .t i { font-style: normal; color: var(--bronze); transition: transform 0.2s; }
-  a.tr:hover .t i { transform: translateX(4px); }
+  .tr .t { font-size: 16px; color: var(--mute); }
+  .tr i { font-style: normal; font-size: 20px; color: var(--bronze); justify-self: end; transition: transform 0.2s var(--ease); }
+  .tr:hover i { transform: translateX(4px); }
   .fit { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
   .fit p { color: var(--mute); }
 
@@ -344,9 +349,12 @@ const investorServices = [
     .facts div, .facts div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); }
     .bandin { grid-template-columns: 1fr; gap: 16px; }
     .marq li { font-size: 18px; }
-    .th { display: none; }
-    .tr { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
-    .tr .s { font-size: 22px; }
+    .tr { grid-template-columns: 1fr 24px; gap: 8px 16px; padding: 24px 0; align-items: start; }
+    .tr .no { grid-column: 1 / -1; }
+    .tr .s { font-size: 22px; grid-column: 1; }
+    .tr .fix { grid-column: 1; }
+    .tr i { grid-column: 2; grid-row: 2; }
+    .tr::before { inset: 0 -12px; }
     .fit .btn { width: 100%; }
     .cols { grid-template-columns: 1fr; }
     .svc .photo { min-height: 300px; }
